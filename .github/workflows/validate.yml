@@ -16,13 +16,40 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
       - name: Check manifest, rules, and subagent sync
-        run: node scripts/check-sync.mjs
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          # 1. Single source of truth for skills
+          test ! -d skills || { echo "::error::Duplicate root skills/ directory found; use .apm/skills/"; exit 1; }
+
+          # 2. Align plugin.json and apm.yml
+          jq -e '(.skills | if type == "array" then . else [.] end) | any(. == "./.apm/skills" or . == ".apm/skills")' plugin.json >/dev/null \
+            || { echo "::error::plugin.json must point skills to ./.apm/skills"; exit 1; }
+
+          plugin_name="$(jq -r '.name' plugin.json)"
+          plugin_ver="$(jq -r '.version' plugin.json)"
+          apm_name="$(sed -n 's/^name:[[:space:]]*["'\'']\{0,1\}\([^"'\'' ]*\).*/\1/p' apm.yml | head -n1)"
+          apm_ver="$(sed -n 's/^version:[[:space:]]*["'\'']\{0,1\}\([^"'\'' ]*\).*/\1/p' apm.yml | head -n1)"
+
+          test "$plugin_name" = "$apm_name" || { echo "::error::name mismatch: plugin.json=$plugin_name apm.yml=$apm_name"; exit 1; }
+          test "$plugin_ver" = "$apm_ver" || { echo "::error::version mismatch: plugin.json=$plugin_ver apm.yml=$apm_ver"; exit 1; }
+          grep -Eq '^[[:space:]]*-[[:space:]]*["'\'']?antigravity["'\'']?[[:space:]]*$' apm.yml \
+            || grep -Eq '^targets:[[:space:]]*\[.*antigravity.*\]' apm.yml \
+            || { echo "::error::apm.yml targets must include antigravity"; exit 1; }
+
+          # 3. End-user rules match (ignoring frontmatter in APM instructions)
+          diff -u rules/AGENTS.md <(awk 'NR==1 && $0=="---"{fm=1; next} fm && $0=="---"{fm=0; next} !fm' .apm/instructions/orchestra.instructions.md | sed '/./,$!d') \
+            || { echo "::error::rules/AGENTS.md drifted from .apm/instructions/orchestra.instructions.md"; exit 1; }
+
+          # 4. Subagent mirrors match (once present)
+          if [ -d agents ] || [ -d .apm/skills/implement-plan/references/agents ]; then
+            diff -ru agents .apm/skills/implement-plan/references/agents \
+              || { echo "::error::agents/ drifted from .apm/skills/implement-plan/references/agents/"; exit 1; }
+          fi
+
+          echo "OK: manifests aligned (v$plugin_ver), rules synced."
 
       - name: Validate Antigravity plugin (if agy CLI is installed)
         run: |
