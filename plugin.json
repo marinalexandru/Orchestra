@@ -1,0 +1,29 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "orchestra",
+  "displayName": "Orchestra",
+  "description": "Mobile-first SDLC orchestration for Antigravity backed by GitHub Issues and PRs.",
+  "version": "0.1.0",
+  "skills": [
+    "./.apm/skills"
+  ],
+  "suggestedPrompts": [
+    "Run /plan-with-tasks for a new feature",
+    "Run /implement-plan for an approved GitHub Issue",
+    "Run /sync-spec to align docs/specs with a PR"
+  ],
+  "author": {
+    "name": "Alexandru Marin",
+    "url": "https://github.com/marinalexandru"
+  },
+  "homepage": "https://github.com/marinalexandru/Orchestra",
+  "repository": "https://github.com/marinalexandru/Orchestra",
+  "license": "MIT",
+  "keywords": [
+    "sdlc",
+    "orchestration",
+    "github",
+    "mobile",
+    "specs"
+  ]
+}

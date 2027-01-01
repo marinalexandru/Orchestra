@@ -1,0 +1,6 @@
+name: orchestra
+version: 0.1.0
+description: Mobile-first SDLC orchestration backed by GitHub Issues and PRs
+license: MIT
+targets:
+  - antigravity
