@@ -1,0 +1,16 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local / temp artifacts
+*.log
+*.tmp
+node_modules/
+.env
+.env.*
