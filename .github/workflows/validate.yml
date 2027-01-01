@@ -1,0 +1,33 @@
+name: Validate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check manifest, rules, and subagent sync
+        run: node scripts/check-sync.mjs
+
+      - name: Validate Antigravity plugin (if agy CLI is installed)
+        run: |
+          if command -v agy >/dev/null 2>&1; then
+            agy plugin validate --strict .
+          else
+            echo "::notice::agy CLI not available on runner; skipping agy plugin validate"
+          fi
