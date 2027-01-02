@@ -38,8 +38,7 @@ Per-repository settings live in `.orchestra/settings.md` (created on first `/pla
 
 ## Repository Layout
 
-- `skills/` — Skills (`plan-with-tasks`, `implement-plan`, `sync-spec`) and bundled `references/`
-- `agents/` — Native custom subagent definitions for Desktop/CLI (`generalist-implementer`, `code-reviewer`)
+- `skills/` — Self-contained skills (`plan-with-tasks`, `implement-plan`, `sync-spec`) and their `references/` (templates and subagent specs registered via `define_subagent`)
 - `rules/` — End-user plugin rules (`rules/AGENTS.md`)
 - `plugin.json` — Antigravity plugin manifest
 - `AGENTS.md` — Contributor rules for this repository
