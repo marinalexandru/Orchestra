@@ -12,20 +12,16 @@ Each workflow step runs in a fresh session to keep context small. The plan lives
 
 ## Install
 
-### Mobile Remote Agents (via APM)
+### Mobile Remote Agents (Personal Skills)
 
-In your target repository, install Orchestra with the explicit `antigravity` target and commit the generated `.agents/` files:
+Upload each folder under `skills/` (`plan-with-tasks`, `implement-plan`, `sync-spec`) once in the Antigravity Web/Desktop UI via **Plugins → Skills → `+` (Add Skill)**. Uploaded personal skills apply across all your remote repositories in Antigravity Mobile.
 
-```bash
-apm install --target antigravity marinalexandru/Orchestra
-```
-
-*(Note: APM deploys skills, rules, hooks, and MCP configs for `antigravity`. Subagent specs are bundled inside `.apm/skills/implement-plan/references/agents/` and registered dynamically via `define_subagent`.)*
+*(Alternatively, copy `skills/*` into `<target-repo>/.agents/skills/`.)*
 
 ### Desktop / CLI (Native Antigravity Plugin)
 
 ```bash
-agy plugin validate --strict .
+agy plugin validate .
 agy plugin install .
 ```
 
@@ -42,11 +38,9 @@ Per-repository settings live in `.orchestra/settings.md` (created on first `/pla
 
 ## Repository Layout
 
-- `.apm/skills/` — Canonical skills (`plan-with-tasks`, `implement-plan`, `sync-spec`) and bundled `references/`
-- `agents/` — Native custom subagent definitions for Desktop/CLI (`generalist-implementer`, `code-reviewer`)
-- `rules/` — End-user plugin rules
+- `skills/` — Self-contained skills (`plan-with-tasks`, `implement-plan`, `sync-spec`) and their `references/` (templates and subagent specs registered via `define_subagent`)
+- `rules/` — End-user plugin rules (`rules/AGENTS.md`)
 - `plugin.json` — Antigravity plugin manifest
-- `apm.yml` — Microsoft APM package manifest
 - `AGENTS.md` — Contributor rules for this repository
 
 ## License

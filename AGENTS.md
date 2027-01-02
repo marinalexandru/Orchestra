@@ -2,7 +2,7 @@
 
 Contributor rules for developing **Orchestra**.
 
-> Note: This root `AGENTS.md` is for contributors working on this repository. End-user plugin rules loaded when Orchestra is installed live in `rules/AGENTS.md` and `.apm/instructions/`.
+> Note: This root `AGENTS.md` is for contributors working on this repository. End-user plugin rules loaded when Orchestra is installed live in `rules/AGENTS.md`.
 
 ## Branching
 
@@ -17,7 +17,7 @@ Contributor rules for developing **Orchestra**.
 - Use Conventional Commits referencing the issue number:
   - Format: `<type>(<scope>): <summary> (#<N>)` (scope optional)
   - Examples:
-    - `chore: scaffold plugin.json and apm.yml (#1)`
+    - `chore: scaffold basic plugin.json and rules (#1)`
     - `feat(skills): add /plan-with-tasks skill (#4)`
 - Keep commits small and focused (one logical unit or task per commit).
 
@@ -31,8 +31,8 @@ Contributor rules for developing **Orchestra**.
 
 ## Repository Conventions
 
-- **Single source of truth for skills:** Author skills under `.apm/skills/<skill-name>/SKILL.md`. Point `plugin.json` (`"skills": ["./.apm/skills"]`) to the same directory—do not duplicate skills under `skills/`.
-- **Subagent definitions:** Keep native Desktop/CLI subagents under `agents/<name>.md` in sync with APM-bundled fallbacks under `.apm/skills/implement-plan/references/agents/<name>.md`. CI verifies they do not drift.
+- **Self-contained skills:** Author skills under `skills/<skill-name>/SKILL.md` with skill-specific templates and subagent specs under `skills/<skill-name>/references/`. Do not use `../` links outside a skill folder so each skill can also be uploaded standalone as a personal skill for Mobile Remote Agents.
+- **Subagents via skills only:** Keep subagent specs as a single source of truth under `skills/implement-plan/references/agents/` and register them on demand via `define_subagent` (no top-level `agents/` folder).
 - **Naming:** Use lowercase `kebab-case` for plugin name, skill directories, agent names, and filenames (except standard uppercase docs like `README.md`, `AGENTS.md`, `LICENSE`).
 - **Explicit slash commands:** Skills use `disable-model-invocation: true` so casual chat does not accidentally trigger SDLC workflows.
 - **Low-context contracts:** Subagents must return compact, structured outputs (`status`, `files_changed`, `tests`, `notes`) instead of dumping full logs or diffs into the caller's context.
@@ -42,9 +42,7 @@ Contributor rules for developing **Orchestra**.
 
 ## Validation & Publishing
 
-- Keep `version` aligned across `plugin.json` and `apm.yml` using SemVer (`MAJOR.MINOR.PATCH`).
-- Before opening or marking a PR ready:
-  - Run `agy plugin validate --strict .` (once `plugin.json` is added).
-  - Run the drift-check script (once added) to confirm `agents/` matches `.apm/skills/implement-plan/references/agents/`.
-  - Keep `README.md` concise and accurate.
+- Version `plugin.json` using SemVer (`MAJOR.MINOR.PATCH`).
+- Run `agy plugin validate .` locally on Desktop/CLI when cutting a release.
+- Keep `README.md` concise and accurate.
 - Tag releases as `v<MAJOR.MINOR.PATCH>` from `main` after merging.
