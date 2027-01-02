@@ -4,9 +4,6 @@
   "displayName": "Orchestra",
   "description": "Mobile-first SDLC orchestration for Antigravity backed by GitHub Issues and PRs.",
   "version": "0.1.0",
-  "skills": [
-    "./.apm/skills"
-  ],
   "suggestedPrompts": [
     "Run /plan-with-tasks for a new feature",
     "Run /implement-plan for an approved GitHub Issue",
